@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My View on Stocks</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">My View on Stocks</div>
+    <div class="status">
+      <span id="marketBadge" class="badge">--</span>
+      <span id="clock" class="muted"></span>
+      <span id="updated" class="muted"></span>
+      <span id="netStatus" class="net"></span>
+    </div>
+  </header>
+
+  <section class="watchlist">
+    <div id="cards" class="cards"></div>
+    <form id="addForm" class="add">
+      <input id="addInput" placeholder="添加代码，如 AAPL" autocomplete="off" spellcheck="false" />
+      <button type="submit">添加</button>
+    </form>
+  </section>
+
+  <main class="layout">
+    <section class="panel chart-panel">
+      <div class="chart-head">
+        <div class="title">
+          <div id="symName" class="sym-name">--</div>
+          <div class="price-row">
+            <span id="symPrice" class="sym-price">--</span>
+            <span id="symChange" class="sym-change">--</span>
+            <span id="symExt" class="sym-ext"></span>
+          </div>
+        </div>
+        <div class="controls">
+          <div id="ranges" class="seg">
+            <button data-range="rt">实时</button>
+            <button data-range="5d">5日</button>
+            <button data-range="10d">10日</button>
+            <button data-range="15d">15日</button>
+            <button data-range="20d">20日</button>
+          </div>
+          <div id="filters" class="chips"></div>
+        </div>
+      </div>
+      <div id="chart" class="chart"></div>
+      <div id="chartMsg" class="chart-msg hidden"></div>
+      <div class="legend-note muted">时间为美东时间（ET）。实时图中灰色背景为盘前/盘后时段。</div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>即将发生</h3>
+        <ul id="upcoming" class="event-list"></ul>
+      </section>
+      <section class="panel">
+        <h3>本区间事件</h3>
+        <ul id="inRange" class="event-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/static/vendor/echarts.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
